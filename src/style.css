@@ -1,0 +1,400 @@
+﻿:root {
+  font-family: Inter, system-ui, sans-serif;
+  color: #0f172a;
+  background: #f8fafc;
+  font-size: 14px;
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+button,
+select {
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+button:hover {
+  background: #f1f5f9;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+header {
+  min-height: 56px;
+  padding: 10px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid #e2e8f0;
+  background: white;
+  flex-wrap: wrap;
+}
+.brand,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand svg {
+  width: 26px;
+  height: 30px;
+  color: #1e40af;
+}
+h1 {
+  font-size: 19px;
+  letter-spacing: -0.6px;
+  margin: 0;
+}
+.subtitle {
+  border-left: 1px solid #e2e8f0;
+  padding-left: 12px;
+  color: #475569;
+}
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 24px;
+  flex-wrap: wrap;
+}
+.privacy {
+  color: #166534;
+  font-size: 13px;
+}
+.toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sync {
+  font-size: 13px;
+  color: #475569;
+}
+.audit {
+  min-height: 48px;
+  padding: 10px 24px;
+  border-block: 1px solid #e2e8f0;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.filters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.filters button {
+  padding: 4px 9px;
+  font-size: 12px;
+}
+.filters button[aria-pressed='false'] {
+  background: #f1f5f9;
+  color: #475569;
+  text-decoration: line-through;
+}
+.editors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 380px;
+  flex: 1;
+}
+.pane {
+  min-width: 0;
+  background: white;
+  display: flex;
+  flex-direction: column;
+}
+.pane + .pane {
+  border-left: 1px solid #e2e8f0;
+}
+.panehead {
+  height: 53px;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.panehead label,
+h2 {
+  font-weight: 600;
+  font-size: 14px;
+  margin: 0;
+}
+.panehead span {
+  font-weight: 400;
+  color: #475569;
+  font-size: 12px;
+  margin-left: 8px;
+}
+.badge {
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  padding: 3px 6px;
+}
+.editor {
+  position: relative;
+  flex: 1;
+  min-height: 340px;
+}
+pre,
+textarea {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  tab-size: 4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+#input,
+#highlights {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  border: 0;
+  overflow: auto;
+  resize: none;
+  background: transparent;
+}
+#input {
+  color: transparent;
+  caret-color: #0f172a;
+}
+#input::selection {
+  background: #93c5fd80;
+  color: #0f172a;
+}
+#input::placeholder {
+  color: #64748b;
+}
+#highlights {
+  pointer-events: none;
+  color: #0f172a;
+}
+#output {
+  padding: 20px;
+  flex: 1;
+  min-height: 340px;
+  max-height: 65dvh;
+  overflow: auto;
+}
+mark {
+  border-radius: 2px;
+  color: inherit;
+  background: #dbeafe;
+}
+mark.EMAIL,
+.filters .EMAIL {
+  background: #dbeafe;
+  color: #1e40af;
+}
+mark.PHONE,
+.filters .PHONE {
+  background: #d1fae5;
+  color: #065f46;
+}
+mark.CARD,
+.filters .CARD {
+  background: #fef3c7;
+  color: #92400e;
+}
+mark.PAN,
+mark.AADHAAR,
+.filters .PAN,
+.filters .AADHAAR {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+mark.IP,
+.filters .IP {
+  background: #cffafe;
+  color: #155e75;
+}
+.panefoot {
+  border-top: 1px solid #e2e8f0;
+  padding: 10px 20px;
+  color: #475569;
+  font-size: 12px;
+}
+.details {
+  border-top: 1px solid #e2e8f0;
+  padding: 12px 24px;
+  color: #475569;
+  font-size: 13px;
+}
+.details li {
+  margin: 6px 0;
+}
+.details p {
+  max-width: 850px;
+}
+footer {
+  min-height: 52px;
+  border-top: 1px solid #e2e8f0;
+  padding: 10px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: white;
+}
+footer > div {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.primary {
+  background: #1e40af;
+  color: white;
+  border-color: #1e40af;
+}
+.primary:hover {
+  background: #1e3a8a;
+}
+#size,
+#ignored {
+  color: #475569;
+  font-size: 12px;
+}
+#statusbox {
+  padding: 10px 24px;
+  background: #fff7ed;
+  border-bottom: 1px solid #fed7aa;
+}
+#statusbox button {
+  margin-left: 12px;
+}
+.tabs {
+  display: none;
+}
+dialog {
+  width: min(800px, 92vw);
+  max-height: 85dvh;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 24px;
+}
+dialog::backdrop {
+  background: #0f172a80;
+}
+.dialoghead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+dialog pre {
+  white-space: pre-wrap;
+  margin-top: 16px;
+}
+input[type='checkbox'] {
+  accent-color: #1e40af;
+}
+@media (min-width: 768px) {
+  .editor {
+    height: calc(100dvh - 300px);
+    max-height: 65dvh;
+  }
+}
+@media (max-width: 767px) {
+  header,
+  .toolbar,
+  .audit,
+  footer {
+    padding: 12px;
+  }
+  .subtitle {
+    display: none;
+  }
+  .actions {
+    flex-wrap: wrap;
+  }
+  .tabs {
+    display: flex;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .tabs [aria-selected='true'] {
+    background: #1e40af;
+    color: white;
+  }
+  .editors {
+    display: block;
+  }
+  .pane + .pane {
+    border: 0;
+  }
+  .pane.mobile-hidden {
+    display: none;
+  }
+  .panehead {
+    padding: 12px;
+  }
+  .editor {
+    height: 48dvh;
+  }
+  #output {
+    min-height: 48dvh;
+  }
+  .toolbar {
+    align-items: flex-start;
+  }
+  .toolbar label {
+    flex-wrap: wrap;
+  }
+  .details {
+    padding: 12px;
+  }
+  footer > div {
+    width: 100%;
+  }
+  footer button {
+    flex: 1;
+  }
+  .panehead span.badge {
+    display: none;
+  }
+}
+
+/* Keep the native editor readable when the OS replaces highlight colors. */
+@media (forced-colors: active) {
+  #input {
+    color: CanvasText;
+    caret-color: CanvasText;
+  }
+  #highlights {
+    visibility: hidden;
+  }
+}
+#prompttext {
+  max-height: 55dvh;
+  overflow: auto;
+}
